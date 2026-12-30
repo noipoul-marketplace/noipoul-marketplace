@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#128447">
+<title>NOIPOUL Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#17251d}
+header{background:#128447;color:white;padding:20px}
+.brand{font-size:27px;font-weight:800;letter-spacing:2px}
+.tagline{font-size:12px;margin-top:5px}
+.search{width:100%;padding:14px;border:0;border-radius:10px;margin-top:18px;font-size:15px}
+main{padding:18px;max-width:900px;margin:auto}
+h2{font-size:19px;margin-top:25px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category{background:white;padding:16px 5px;text-align:center;border-radius:13px;border:1px solid #e5ebe7;cursor:pointer}
+.category span{font-size:27px;display:block;margin-bottom:7px}
+.category small{font-weight:bold}
+.banner{background:#153c2b;color:white;padding:23px;border-radius:15px;margin-top:22px}
+.banner h2{font-size:22px;margin:0 0 8px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.product{background:white;border-radius:13px;overflow:hidden;border:1px solid #e5ebe7}
+.product .emoji{height:110px;background:#e6f3eb;display:grid;place-items:center;font-size:48px}
+.product .info{padding:12px}
+.product h3{font-size:14px;margin:0 0 8px}
+.price{color:#128447;font-weight:bold}
+button{background:#128447;color:white;border:0;padding:10px;border-radius:8px;font-weight:bold;cursor:pointer}
+.product button{width:100%;margin-top:10px}
+.services{display:grid;gap:10px}
+.service{background:white;padding:15px;border-radius:10px}
+footer{text-align:center;padding:25px;color:#66756b;font-size:12px}
+nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:13px;border-top:1px solid #ddd}
+nav a{color:#128447;text-decoration:none;font-size:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">NOIPOUL</div>
+ <div class="tagline">Everything you need, in one place.</div>
+ <input class="search" id="search" placeholder="Search products and services..." oninput="filterProducts()">
+</header>
+<main>
+ <section class="banner">
+  <h2>Welcome to NOIPOUL!</h2>
+  <p>Discover products, services and opportunities in Hargeisa.</p>
+  <button onclick="document.getElementById('categories').scrollIntoView()">Explore Now</button>
+ </section>
+
+ <h2 id="categories">Explore Categories</h2>
+ <div class="categories">
+  <div class="category" onclick="showCategory('Shopping')"><span>🛍️</span><small>Shopping</small></div>
+  <div class="category" onclick="showCategory('Restaurants')"><span>🍔</span><small>Restaurants</small></div>
+  <div class="category" onclick="showCategory('Transport')"><span>🚕</span><small>Transport</small></div>
+  <div class="category" onclick="showCategory('Real Estate')"><span>🏠</span><small>Real Estate</small></div>
+  <div class="category" onclick="showCategory('Jobs')"><span>💼</span><small>Jobs</small></div>
+  <div class="category" onclick="showCategory('Travel')"><span>✈️</span><small>Travel</small></div>
+ </div>
+
+ <h2 id="productsTitle">Featured Products</h2>
+ <div class="products" id="products">
+  <div class="product" data-name="Classic shoes" data-category="Shopping">
+   <div class="emoji">👟</div><div class="info">
+   <h3>Classic Shoes</h3><div class="price">Contact seller</div>
+   <button onclick="alert('Seller contact will be available soon.')">View Product</button></div>
+  </div>
+  <div class="product" data-name="Smart watch" data-category="Shopping">
+   <div class="emoji">⌚</div><div class="info">
+   <h3>Smart Watch</h3><div class="price">Contact seller</div>
+   <button onclick="alert('Seller contact will be available soon.')">View Product</button></div>
+  </div>
+  <div class="product" data-name="Fresh food" data-category="Restaurants">
+   <div class="emoji">🍕</div><div class="info">
+   <h3>Fresh Food</h3><div class="price">Contact restaurant</div>
+   <button onclick="alert('Restaurant ordering coming soon.')">View Restaurant</button></div>
+  </div>
+  <div class="product" data-name="Modern home" data-category="Real Estate">
+   <div class="emoji">🏡</div><div class="info">
+   <h3>Modern Home</h3><div class="price">Contact agent</div>
+   <button onclick="alert('Property listings coming soon.')">View Property</button></div>
+  </div>
+ </div>
+
+ <h2>More Services</h2>
+ <div class="services">
+  <div class="service">🚕 <b>Transport</b> – Find a ride.</div>
+  <div class="service">💼 <b>Jobs</b> – Discover opportunities.</div>
+  <div class="service">✈️ <b>Travel</b> – Explore destinations.</div>
+  <div class="service">🚚 <b>Delivery</b> – Get your orders delivered.</div>
+ </div>
+ <h2>Become a Seller</h2>
+ <div class="banner">
+  <h2>Grow your business with NOIPOUL</h2>
+  <p>Join our marketplace and reach more customers.</p>
+  <button onclick="alert('Merchant registration coming soon.')">Join as Merchant</button>
+ </div>
+</main>
+<nav>
+ <a href="#">⌂ Home</a>
+ <a href="#categories">Categories</a>
+ <a href="#products">Products</a>
+ <a href="#categories">Explore</a>
+</nav>
+<footer>© 2026 NOIPOUL Marketplace · Hargeisa</footer>
+<script>
+function filterProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.product').forEach(p=>{
+ p.style.display=p.innerText.toLowerCase().includes(q)?'':'none';
+ });
+}
+function showCategory(category){
+ document.getElementById('search').value='';
+ document.querySelectorAll('.product').forEach(p=>{
+ p.style.display=p.dataset.category===category?'':'none';
+ });
+ document.getElementById('productsTitle').innerText=category;
+ document.getElementById('productsTitle').scrollIntoView();
+}
+</script>
+</body>
+</html>
